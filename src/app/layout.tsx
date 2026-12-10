@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Poppins, Inter } from "next/font/google";
 import "./globals.css";
+import SiteLayouts from "@/layouts/siteLayouts";
+import { cn } from "@/lib/utils";
+
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const poppinsFonts = Poppins({
   subsets: ["latin"],
@@ -15,8 +19,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${poppinsFonts.className} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={cn("h-full", "antialiased", poppinsFonts.className, "font-sans", inter.variable)}>
+      <body className="min-h-full flex flex-col">
+        <SiteLayouts>{children}</SiteLayouts>
+      </body>
     </html>
   );
 }
