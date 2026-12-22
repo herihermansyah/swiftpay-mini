@@ -8,7 +8,7 @@ const SiteLayouts = ({ children }: Readonly<{ children: React.ReactNode }>) => {
       <header className="sticky top-0 z-50">
         <Header />
       </header>
-      <main className="grow">{children}</main>
+      <main className="grow mt-5">{children}</main>
       <footer>
         <Footer />
       </footer>
