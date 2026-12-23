@@ -1,4 +1,5 @@
 import BalanceOverview from "@/components/balance-overview";
+import MultiStep from "@/components/multi-step";
 import TransactionHistory from "@/components/transaction-history";
 import React from "react";
 
@@ -27,7 +28,8 @@ const page = () => {
         />
       </div>
 
-      <div>
+      <div className="grid grid-cols-2 gap-3">
+        <MultiStep />
         <TransactionHistory />
       </div>
     </div>
