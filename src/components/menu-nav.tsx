@@ -1,3 +1,4 @@
+import { cn } from "@/lib/cn";
 import Link from "next/link";
 import React from "react";
 
@@ -13,10 +14,14 @@ const menuNavData: MenuNavDataTypes[] = [
   { title: "cards", href: "/" },
 ];
 
-const MenuNav = () => {
+interface MenuNavType {
+  className?: string;
+}
+
+const MenuNav = ({ className }: MenuNavType) => {
   return (
     <nav aria-label="header menu navigation">
-      <ul className="flex items-center gap-7 capitalize">
+      <ul className={cn("flex items-center gap-7 capitalize", className)}>
         {menuNavData.map((item) => (
           <li key={item.title}>
             <Link href={item.href}>{item.title}</Link>
