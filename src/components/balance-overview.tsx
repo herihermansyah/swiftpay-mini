@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { cn } from "@/lib/cn";
 
 interface BalanceOverviewType {
@@ -18,7 +12,6 @@ interface BalanceOverviewType {
 const BalanceOverview = ({
   title,
   value,
-  subTitle,
   variant = "default",
 }: BalanceOverviewType) => {
   const valueColor = {
@@ -30,13 +23,22 @@ const BalanceOverview = ({
   return (
     <Card className="py-2">
       <CardHeader>
-        <CardTitle className="text-gray-500 text-[14px]">{title}</CardTitle>
+        <CardTitle
+          className={cn("text-gray-500 whitespace-nowrap", "text-[14px]")}
+        >
+          {title}
+        </CardTitle>
       </CardHeader>
       <CardContent>
-        <h3 className={cn("text-xl font-extrabold", valueColor)}>{value}</h3>
-        {subTitle && (
-          <CardDescription className="text-[14px]">{subTitle}</CardDescription>
-        )}
+        <h3
+          className={cn(
+            "font-extrabold whitespace-nowrap",
+            "text-[14px] sm:text-lg",
+            valueColor,
+          )}
+        >
+          {value}
+        </h3>
       </CardContent>
     </Card>
   );
